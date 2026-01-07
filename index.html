@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Friends Forever ♾️💜</title>
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: white;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    height: 100vh;
+  }
+
+  /* Main heading centered */
+  h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 80px;
+    color: #b38bff;
+    text-shadow: 0 0 20px #b38bff, 0 0 50px purple, 0 0 80px #fff;
+    animation: glowPulse 2s infinite alternate;
+    z-index: 1;
+  }
+
+  @keyframes glowPulse {
+    from { text-shadow: 0 0 20px #b38bff, 0 0 50px purple, 0 0 80px #fff; }
+    to { text-shadow: 0 0 40px #fff, 0 0 60px purple, 0 0 100px #b38bff; }
+  }
+
+  /* Firework dots */
+  .dot {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating emojis */
+  .emoji {
+    position: absolute;
+    font-size: 25px;
+    animation: floatUp linear forwards;
+    z-index: 0;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    50% { opacity: 1; }
+    to { transform: translateY(-50px) scale(1); opacity: 0; }
+  }
+
+  /* Small sparkles */
+  .sparkle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+    z-index: 0;
+  }
+
+</style>
+</head>
+<body>
+
+<h1>Best Friends Forever (Amina & Ayet) ♾️💜</h1>
+
+<script>
+// 💜 & ♾️ emojis randomly floating
+const emojiChars = ["💜", "♾️"];
+
+function createEmoji() {
+  const emoji = document.createElement("div");
+  emoji.className = "emoji";
+  emoji.textContent = emojiChars[Math.floor(Math.random()*emojiChars.length)];
+  emoji.style.left = Math.random() * window.innerWidth + "px";
+  emoji.style.fontSize = 20 + Math.random()*25 + "px";
+  emoji.style.animationDuration = 4 + Math.random()*3 + "s";
+  document.body.appendChild(emoji);
+  setTimeout(() => emoji.remove(), 8000);
+}
+
+// Sparkles randomly
+function createSparkle() {
+  const sparkle = document.createElement("div");
+  sparkle.className = "sparkle";
+  sparkle.style.left = Math.random() * window.innerWidth + "px";
+  sparkle.style.top = Math.random() * window.innerHeight + "px";
+  document.body.appendChild(sparkle);
+  setTimeout(() => sparkle.remove(), 3000);
+}
+
+// Continuous emojis
+setInterval(() => {
+  for(let i=0;i<3;i++){ createEmoji(); }
+}, 250);
+
+// Continuous sparkles
+setInterval(() => {
+  for(let i=0;i<4;i++){ createSparkle(); }
+}, 400);
+
+// Fireworks function
+function fireworks() {
+  for (let i=0;i<15;i++) setTimeout(explode,i*200);
+}
+
+function explode() {
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight;
+  for (let i=0;i<40;i++){
+    const dot = document.createElement("div");
+    dot.className = "dot";
+    dot.style.left = x + "px";
+    dot.style.top = y + "px";
+    dot.style.background = `hsl(${Math.random()*360},100%,60%)`;
+    const angle = Math.random()*2*Math.PI;
+    const dist = Math.random()*180;
+    dot.animate([
+      {transform:"translate(0,0)", opacity:1},
+      {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`,opacity:0}
+    ], {duration:1200,easing:"ease-out"});
+    document.body.appendChild(dot);
+    setTimeout(()=>dot.remove(),1300);
+  }
+}
+
+// Start fireworks frequently
+setInterval(fireworks, 1200); // every 1.2 seconds
+
+</script>
+
+</body>
+</html>
